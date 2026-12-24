@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChaiApp Cafe, Pop Design</title>
+<meta name="claude:search" content="A second, bright pop-style cafe website design for ChaiApp: big type, stacking cards on scroll, a tabbed menu, a birthday offer form area and contact details.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* RANG yahan se badlo */
+:root{color-scheme:light;--bg:#f3f6ff;--ink:#1d1b5e;--pink:#e6337a;--lime:#d8f36a;--sky:#bfe3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:500 1rem/1.6 Manrope,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:Syne,sans-serif;font-weight:800;line-height:1}
+h2{font-size:2.4rem;margin-bottom:20px}
+a{color:inherit}
+section,header{max-width:760px;margin:auto;padding:48px 18px}
+header{min-height:82vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+h1{font-size:clamp(3.4rem,18vw,8.5rem)}
+h1,.big{transition:transform .2s}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:40px;padding:12px 22px;text-decoration:none;font-weight:700;margin-right:6px}
+.big{font-size:6rem;align-self:flex-end}
+.card{position:sticky;top:calc(20px + var(--i)*18px + env(safe-area-inset-top,0px));min-height:230px;border-radius:30px;padding:28px;margin-bottom:28px;box-shadow:0 -6px 24px #1d1b5e1f}
+.card span{font-size:4rem}.card h2{margin:8px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:700 .95rem Manrope,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:30px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.line{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:2px dashed #1d1b5e33;text-decoration:none;animation:in .5s both}
+.line b:last-of-type{margin-left:auto;font-size:1.2rem}
+.line i{font-style:normal;font-size:1.8rem}.line img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.line em{font-style:normal;background:var(--lime);border-radius:20px;padding:3px 12px;font-weight:700;font-size:.85rem}
+@keyframes in{from{opacity:0;transform:translateX(30px)}}
+#offer{scroll-margin-top:80px}
+.box{background:var(--pink);color:#fff;border-radius:30px;padding:28px 16px}
+.slot{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;min-height:130px;display:grid;place-items:center;text-align:center;margin-top:18px}
+.slot iframe{width:100%;border:0;display:block}
+#form iframe{height:640px}#map iframe{height:280px}
+.wa{position:fixed;right:16px;bottom:16px;margin-bottom:env(safe-area-inset-bottom,0px);background:#25d366;color:#fff;border-radius:40px;padding:14px 20px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px #0004}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<p lang="hi">नमस्ते 👋</p><h1 id="name">ChaiApp</h1><p id="tag"></p>
+<div><a class="pill" href="#menu">Menu</a><a class="pill" href="#offer">Birthday offer</a></div>
+<div class="big" id="big" aria-hidden="true">☕</div>
+</header>
+<section>
+<div class="card" style="--i:0;background:var(--lime)"><span>🫖</span><h2>Taazi chai</h2><p>Har cup order pe banta hai.</p></div>
+<div class="card" style="--i:1;background:var(--sky)"><span>🍕</span><h2>Garam khana</h2><p>Pizza, burger, momos aur bahut kuch.</p></div>
+<div class="card" style="--i:2;background:#ffd3e4"><span>🛋️</span><h2>Aaram se baitho</h2><p id="about"></p></div>
+</section>
+<section id="menu"><h2>Menu</h2><div class="tabs" id="tabs"></div><div id="list"></div></section>
+<section id="offer"><div class="box"><h2>Birthday treat 🎂</h2><p id="offerText"></p><div class="slot" id="form">YAHAN GOOGLE FORM EMBED LINK DAALO</div></div></section>
+<section id="contact"><h2>Milte hain</h2><p>📍 <span id="address"></span><br>🕒 <span id="time"></span><br>📞 <a id="phone"></a><br>📸 <a id="insta" target="_blank" rel="noopener">Instagram</a></p><div class="slot" id="map">YAHAN GOOGLE MAPS EMBED LINK DAALO</div></section>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+/* ===== CLIENT KI DETAILS: sirf yahan badlo ===== */
+const C = {
+  name: "ChaiApp",
+  about: "YAHAN CAFE KI KAHANI DAALO.",
+  heroPhoto: "",                       // YAHAN CAFE KI BADI PHOTO DAALO
+  tagline: "Garam chai, achhi baatein.",
+  whatsapp: "91XXXXXXXXXX",            // YAHAN WHATSAPP NUMBER DAALO (91 ke saath)
+  phone: "YAHAN PHONE NUMBER DAALO",
+  address: "YAHAN ADDRESS DAALO",
+  timings: "YAHAN TIMINGS DAALO",
+  instagram: "https://instagram.com/", // YAHAN INSTAGRAM LINK DAALO
+  offerText: "YAHAN OFFER DAALO. Neeche form bharo.",
+  formLink: "",                        // YAHAN GOOGLE FORM EMBED LINK DAALO
+  mapLink: "",                         // YAHAN GOOGLE MAPS EMBED LINK DAALO
+  // Category: [naam, price, emoji, photo] : YAHAN MENU, PRICE, PHOTO DAALO
+  menu: {
+    "Chai": [["Masala chai", 20, "☕"], ["Adrak chai", 25, "🫚"], ["Elaichi chai", 25, "🍵"]],
+    "Coffee": [["Hot coffee", 50, "☕"], ["Cappuccino", 90, "☕"], ["Cold coffee", 80, "🧋"]],
+    "Cold drinks": [["Coke", 40, "🥤"], ["Lemon soda", 40, "🍋"], ["Mango shake", 90, "🥭"]],
+    "Pizza": [["Margherita pizza", 149, "🍕"], ["Veg loaded pizza", 199, "🍕"], ["Paneer tikka pizza", 229, "🍕"]],
+    "Burger": [["Aloo tikki burger", 60, "🍔"], ["Veg cheese burger", 90, "🍔"], ["Paneer burger", 120, "🍔"]],
+    "Fast food": [["French fries", 80, "🍟"], ["Veg momos", 90, "🥟"], ["White sauce pasta", 130, "🍝"], ["Masala Maggi", 60, "🍜"]],
+    "Snacks": [["Bun maska", 40, "🍞"], ["Veg sandwich", 70, "🥪"], ["Samosa", 20, "🔺"]]
+  }
+};
+
+const $ = id => document.getElementById(id);
+$("name").textContent = C.name;
+$("tag").textContent = C.tagline;
+["about","offerText","address"].forEach(k => $(k).textContent = C[k]);
+$("time").textContent = C.timings;
+$("phone").textContent = C.phone;
+$("phone").href = "tel:" + C.phone.replace(/\s/g, "");
+$("insta").href = C.instagram;
+$("wa").href = "https://wa.me/" + C.whatsapp;
+const cats = Object.keys(C.menu);
+function show(i) {
+  $("list").innerHTML = C.menu[cats[i]].map(([n, p, e, img]) =>
+    `<a class="line" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent("Order: " + n)}">${img ? `<img src="${img}" alt="">` : `<i>${e}</i>`}<b>${n}</b><b>₹${p}</b><em>Order</em></a>`).join("");
+  [...$("tabs").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+}
+cats.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.textContent = c; b.onclick = () => show(i); $("tabs").append(b);
+});
+show(0);
+if (C.formLink) $("form").innerHTML = `<iframe src="${C.formLink}" title="Birthday form"></iframe>`;
+if (C.mapLink) $("map").innerHTML = `<iframe src="${C.mapLink}" title="Map" loading="lazy"></iframe>`;
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("scroll", () => {
+  const y = Math.min(scrollY, 700);
+  $("big").style.transform = `rotate(${y / 2}deg) scale(${1 + y / 900})`;
+  $("name").style.transform = `translateX(${-y / 12}px)`;
+}, { passive: true });
+addEventListener("load", () => { if (location.hash === "#offer") $("offer").scrollIntoView(); });
+</script>
+</body>
+</html>

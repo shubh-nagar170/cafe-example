@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChaiApp Cafe</title>
+<meta name="claude:search" content="A one-page cafe website for ChaiApp with scroll animations, a menu, a birthday offer form area and contact details. Mobile-first, vintage Indian chai style in green, peach and orange, with cutting chai glasses.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RANG: yahan se colors badlo ===== */
+:root{color-scheme:light;--green:#1f5140;--peach:#fbe3c4;--orange:#e9663a;--yellow:#ffc933;--cream:#fff3da;--text:#43291f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Outfit',sans-serif;background:var(--green);color:var(--text);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+h2{font-size:2.3rem;margin-bottom:16px}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--yellow);transform-origin:left;transform:scaleX(0);z-index:9}
+.sec{position:relative;border-radius:34px 34px 0 0;margin-top:-34px;padding:64px 20px 90px}
+.wrap{max-width:980px;margin:auto;position:relative}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:40px 20px 80px;background:radial-gradient(circle at 50% 30%,#fff6e4,#f4c58c);background-size:cover;background-position:center;color:var(--text)}
+.hero h1{font-size:clamp(3.6rem,17vw,8rem);color:var(--orange)}
+.cup{width:200px;margin:0 auto;will-change:transform}
+.cup svg{display:block;width:100%;overflow:visible}
+.steam{fill:none;stroke:#b08d7a;stroke-width:7;stroke-linecap:round;filter:blur(4px);opacity:0;animation:steam 5s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(14px);opacity:0}45%{opacity:.6}100%{transform:translateY(-28px);opacity:0}}
+.btn{display:inline-block;background:var(--green);color:var(--cream);padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:600;margin:12px 4px 0}
+.green{background:var(--green);color:var(--cream)}
+.green h2,.orange h2{color:var(--yellow)}
+.peach{background:var(--peach)}
+.peach h2,.cat{color:var(--orange);text-align:center}
+.orange{background:var(--orange);color:#fff}
+.art{display:block;width:100%;max-width:420px;margin:24px auto 0}
+.glass{position:absolute;width:88px;z-index:2;pointer-events:none}
+.squiggle{display:block;width:100%;height:70px;fill:none;stroke:var(--yellow);stroke-width:2;stroke-dasharray:7 6}
+.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:var(--peach);padding:10px 0;margin:0 -8px}
+.chips a{background:#fff;padding:6px 13px;border-radius:30px;text-decoration:none;font-weight:600;font-size:.9rem}
+.chips a.on{background:var(--green);color:var(--cream)}
+.cat{margin:32px 0 12px;font-size:2.1rem;scroll-margin-top:110px}
+/* bento menu */
+.row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;padding:14px;border-radius:24px}
+.item:first-child,.item:last-child:nth-child(even){grid-column:span 2}
+.item:first-child{background:var(--green);color:var(--cream);min-height:220px}
+.item:nth-child(2){background:#ffe09a}
+.item:nth-child(3){background:#ffd0bd}
+.photo{width:64px;height:64px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:2.2rem;background:#fff9}
+.photo img{width:100%;height:100%;border-radius:18px;object-fit:cover}
+.item:first-child .photo{width:100%;height:110px;font-size:4.5rem;background:#ffffff1f}
+.info{flex:1}
+.item h3{font-size:1.1rem}
+.info b{color:var(--orange);font-size:1.15rem}
+.item:first-child .info b{color:var(--yellow)}
+.item .btn{padding:9px 0;width:100%;text-align:center;font-size:.9rem;margin:0}
+.item:first-child .btn{background:var(--yellow);color:var(--text)}
+@media (min-width:700px){
+.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.item{grid-column:span 2}
+.item:first-child{grid-row:span 2}
+.row>:nth-child(3):nth-last-child(2),.row>:nth-child(4):last-child{grid-column:span 1}
+}
+#offer{scroll-margin-top:80px;text-align:center}
+.slot{margin-top:20px;border-radius:20px;overflow:hidden;background:var(--cream);color:var(--text);min-height:130px;display:grid;place-items:center;text-align:center}
+.slot iframe{width:100%;border:0;display:block}
+#form iframe{height:640px}
+#map iframe{height:280px}
+a{color:inherit}
+.wa{position:fixed;right:16px;bottom:16px;margin-bottom:env(safe-area-inset-bottom,0px);width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:10;box-shadow:0 6px 18px #0006}
+.js .rv{opacity:0;transform:translateY(40px) scale(.94);transition:.9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero" id="hero">
+<div><div class="cup" id="cup" aria-hidden="true"><svg viewBox="0 0 200 210">
+<defs>
+<linearGradient id="clay"><stop offset="0" stop-color="#6e3019"/><stop offset=".3" stop-color="#d0774a"/><stop offset=".55" stop-color="#b35b35"/><stop offset="1" stop-color="#5c2714"/></linearGradient>
+<radialGradient id="chai" cx=".4" cy=".45"><stop offset="0" stop-color="#d9a56b"/><stop offset=".75" stop-color="#b97b45"/><stop offset="1" stop-color="#e6c396"/></radialGradient>
+<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .9 -.3"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<path class="steam" d="M75 62C60 45 90 32 73 8"/><path class="steam" style="animation-delay:1.6s" d="M102 60C118 42 86 28 104 0"/><path class="steam" style="animation-delay:3.2s" d="M128 62C114 46 142 34 126 12"/>
+<ellipse cx="100" cy="196" rx="66" ry="11" fill="#4a2e24" opacity=".18" style="filter:blur(5px)"/>
+<path id="pot" d="M40 80C44 125 55 170 64 188Q100 204 136 188C145 170 156 125 160 80Z" fill="url(#clay)"/>
+<path d="M40 80C44 125 55 170 64 188Q100 204 136 188C145 170 156 125 160 80Z" filter="url(#grain)"/>
+<path d="M47 118Q100 136 153 118M50 130Q100 148 150 130M60 170Q100 184 140 170" fill="none" stroke="#6e3019" stroke-width="2" opacity=".55"/>
+<ellipse cx="100" cy="80" rx="60" ry="17" fill="#c9744a"/>
+<ellipse cx="100" cy="80" rx="53" ry="13" fill="#73321a"/>
+<ellipse cx="100" cy="83" rx="48" ry="10" fill="url(#chai)"/>
+<g fill="#f3dcb8" opacity=".8"><circle cx="68" cy="83" r="2.5"/><circle cx="75" cy="87" r="1.6"/><circle cx="128" cy="81" r="2"/><circle cx="121" cy="87" r="1.3"/></g>
+</svg></div><p lang="hi">नमस्ते</p><h1 data-name>ChaiApp</h1><p id="tag"></p>
+<a class="btn" href="#menu">See menu</a> <a class="btn" href="#offer">Birthday offer</a></div>
+</header>
+<section class="sec green"><div class="wrap">
+<h2 class="rv">Our story</h2><p class="rv" id="about"></p>
+<svg class="art rv" viewBox="0 0 320 180" aria-hidden="true">
+<ellipse cx="80" cy="155" rx="75" ry="14" fill="#fff"/><g fill="#f2b33d" stroke="#b9741c" stroke-width="2"><path d="M20 152L45 100L70 152Z"/><path d="M58 154L86 95L112 154Z"/><path d="M100 150L122 108L146 150Z"/></g>
+<rect x="165" y="60" width="140" height="105" rx="28" fill="#fff3da"/><path d="M190 60V35H280V60" fill="none" stroke="#7a3521" stroke-width="7"/><circle cx="265" cy="102" r="27" fill="#d99a45"/><circle cx="265" cy="102" r="14" fill="#5a2f1d"/><path d="M180 95H225M180 107H225M180 119H225M180 131H290M180 143H290" stroke="#7a3521" stroke-width="4"/>
+</svg><svg class="squiggle" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C60 0 100 70 160 40S200 0 215 25S180 55 200 35C260 0 320 70 400 20"/></svg></div></section>
+<section class="sec peach" id="menu"><svg class="glass" data-speed=".18" style="right:14px;top:-50px;rotate:14deg" viewBox="0 0 80 110" aria-hidden="true"><path d="M8 8H72L62 104H18Z" fill="#fff6" stroke="#fff" stroke-width="3"/><path d="M13 30H67L60 100H20Z" fill="#c98546"/><path d="M13 30H67L66 40H14Z" fill="#efd3a6"/><path d="M26 50L29 98M40 50V98M54 50L51 98" stroke="#fff8" stroke-width="3"/></svg><div class="wrap"><h2>Our menu</h2><div id="list"></div></div></section>
+<section class="sec orange" id="offer"><svg class="glass" data-speed=".14" style="left:10px;top:-55px;rotate:-16deg" viewBox="0 0 80 110" aria-hidden="true"><path d="M8 8H72L62 104H18Z" fill="#fff6" stroke="#fff" stroke-width="3"/><path d="M13 30H67L60 100H20Z" fill="#c98546"/><path d="M13 30H67L66 40H14Z" fill="#efd3a6"/><path d="M26 50L29 98M40 50V98M54 50L51 98" stroke="#fff8" stroke-width="3"/></svg><div class="wrap">
+<h2 class="rv">Janamdin ka tohfa 🪔</h2><p class="rv" id="offerText"></p>
+<div class="slot" id="form">YAHAN GOOGLE FORM EMBED LINK DAALO</div><svg class="squiggle" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C60 0 100 70 160 40S200 0 215 25S180 55 200 35C260 0 320 70 400 20"/></svg></div></section>
+<section class="sec green" id="contact"><div class="wrap">
+<svg class="art" id="pour" style="max-width:270px;margin-top:0" viewBox="0 0 200 260" aria-hidden="true"><defs>
+<clipPath id="in"><path d="M53 108H147L134 232Q100 240 66 232Z"/></clipPath>
+<linearGradient id="tea"><stop offset="0" stop-color="#8a4a20"/><stop offset=".35" stop-color="#d69a5b"/><stop offset=".65" stop-color="#bd7b3e"/><stop offset="1" stop-color="#7a3f1b"/></linearGradient>
+<linearGradient id="steel"><stop offset="0" stop-color="#6d757b"/><stop offset=".35" stop-color="#f4f7f8"/><stop offset=".7" stop-color="#9aa2a8"/><stop offset="1" stop-color="#5b6369"/></linearGradient>
+</defs>
+<ellipse cx="100" cy="244" rx="60" ry="9" fill="#000" opacity=".25"/>
+<rect id="stream" x="97" y="52" width="7" height="178" rx="3.5" fill="url(#tea)"/>
+<g transform="rotate(32 80 36)"><path d="M48 12H108L100 66H56Z" fill="url(#steel)"/><ellipse cx="78" cy="12" rx="30" ry="7" fill="#cfd5d8" stroke="#fff" stroke-width="2"/><path d="M50 22C22 22 24 56 56 54" fill="none" stroke="url(#steel)" stroke-width="6"/></g>
+<path d="M48 92L63 236Q100 246 137 236L152 92Z" fill="#fff" opacity=".14"/>
+<g clip-path="url(#in)"><g id="fill"><rect x="40" y="0" width="120" height="150" fill="url(#tea)"/><rect x="40" y="0" width="120" height="13" fill="#efd2a4"/><g fill="#fbe9c8"><circle cx="70" cy="5" r="4"/><circle cx="92" cy="8" r="2.5"/><circle cx="124" cy="5" r="3"/></g></g></g>
+<path d="M63 140L70 228M82 140L85 232M100 140V234M118 140L115 232M137 140L130 228" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+<path d="M57 100L69 224" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M48 92L63 236Q100 246 137 236L152 92" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="100" cy="92" rx="52" ry="9" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+<h2>Visit us</h2>
+<p>📍 <span id="address"></span><br>🕒 <span id="time"></span><br>📞 <a id="phone"></a><br>📸 <a id="insta" target="_blank" rel="noopener">Instagram</a></p>
+<div class="slot" id="map">YAHAN GOOGLE MAPS EMBED LINK DAALO</div>
+</div></section>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg>
+</a>
+
+<script>
+/* ===== CLIENT KI DETAILS: sirf yahan badlo ===== */
+const C = {
+  name: "ChaiApp",
+  about: "YAHAN CAFE KI KAHANI DAALO.",
+  heroPhoto: "",                       // YAHAN CAFE KI BADI PHOTO DAALO
+  tagline: "Garam chai, achhi baatein.",
+  whatsapp: "91XXXXXXXXXX",            // YAHAN WHATSAPP NUMBER DAALO (91 ke saath)
+  phone: "YAHAN PHONE NUMBER DAALO",
+  address: "YAHAN ADDRESS DAALO",
+  timings: "YAHAN TIMINGS DAALO",
+  instagram: "https://instagram.com/", // YAHAN INSTAGRAM LINK DAALO
+  offerText: "YAHAN OFFER DAALO. Neeche form bharo.",
+  formLink: "",                        // YAHAN GOOGLE FORM EMBED LINK DAALO
+  mapLink: "",                         // YAHAN GOOGLE MAPS EMBED LINK DAALO
+  // Category: [naam, price, emoji, photo] : YAHAN MENU, PRICE, PHOTO DAALO
+  menu: {
+    "Chai": [["Masala chai", 20, "☕"], ["Adrak chai", 25, "🫚"], ["Elaichi chai", 25, "🍵"]],
+    "Coffee": [["Hot coffee", 50, "☕"], ["Cappuccino", 90, "☕"], ["Cold coffee", 80, "🧋"]],
+    "Cold drinks": [["Coke", 40, "🥤"], ["Lemon soda", 40, "🍋"], ["Mango shake", 90, "🥭"]],
+    "Pizza": [["Margherita pizza", 149, "🍕"], ["Veg loaded pizza", 199, "🍕"], ["Paneer tikka pizza", 229, "🍕"]],
+    "Burger": [["Aloo tikki burger", 60, "🍔"], ["Veg cheese burger", 90, "🍔"], ["Paneer burger", 120, "🍔"]],
+    "Fast food": [["French fries", 80, "🍟"], ["Veg momos", 90, "🥟"], ["White sauce pasta", 130, "🍝"], ["Masala Maggi", 60, "🍜"]],
+    "Snacks": [["Bun maska", 40, "🍞"], ["Veg sandwich", 70, "🥪"], ["Samosa", 20, "🔺"]]
+  }
+};
+
+const $ = id => document.getElementById(id);
+document.title = C.name + " Cafe";
+document.querySelector("[data-name]").textContent = C.name;
+$("tag").textContent = C.tagline;
+$("about").textContent = C.about;
+if (C.heroPhoto) $("hero").style.backgroundImage = `linear-gradient(#0007,#0007),url("${C.heroPhoto}")`;
+if (C.heroPhoto) $("hero").style.color = "#fff3da";
+$("offerText").textContent = C.offerText;
+$("address").textContent = C.address;
+$("time").textContent = C.timings;
+$("phone").textContent = C.phone;
+$("phone").href = "tel:" + C.phone.replace(/\s/g, "");
+$("insta").href = C.instagram;
+$("wa").href = "https://wa.me/" + C.whatsapp;
+const card = ([n, p, e, img]) =>
+  `<div class="item rv"><div class="photo">${img ? `<img src="${img}" alt="${n}">` : e}</div><div class="info"><h3>${n}</h3><b>₹${p}</b></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent("Order: "+n)}">Order</a></div>`;
+const cats = Object.entries(C.menu);
+$("list").innerHTML = `<div class="chips">${cats.map(([c], i) => `<a href="#cat-${i}">${c}</a>`).join("")}</div>` +
+  cats.map(([c, items], i) => `<h3 class="cat" id="cat-${i}">${c}</h3><div class="row">${items.map(card).join("")}</div>`).join("");
+if (C.formLink) $("form").innerHTML = `<iframe src="${C.formLink}" title="Birthday form"></iframe>`;
+if (C.mapLink) $("map").innerHTML = `<iframe src="${C.mapLink}" title="Map" loading="lazy"></iframe>`;
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add("show"); io.unobserve(x.target); }
+  }), { threshold: .2 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = v => Math.max(0, Math.min(1, v));
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("bar").style.transform = `scaleX(${max ? scrollY / max : 0})`;
+  // menu mein abhi kaunsi category dikh rahi hai, wo button hara ho jata hai
+  let now = 0;
+  document.querySelectorAll(".cat").forEach((h, i) => { if (h.getBoundingClientRect().top < 160) now = i; });
+  document.querySelectorAll(".chips a").forEach((a, i) => a.classList.toggle("on", i === now));
+  if (calm) return;
+  // chai ke glass halke se tairte hain
+  document.querySelectorAll(".glass").forEach(g => {
+    const top = g.parentElement.getBoundingClientRect().top;
+    g.style.translate = `0 ${top * g.dataset.speed}px`;
+  });
+  // dotted line scroll ke saath banti hai
+  document.querySelectorAll(".squiggle").forEach(q => {
+    const d = clamp((innerHeight - q.getBoundingClientRect().top) / (innerHeight * .5));
+    q.style.clipPath = `inset(0 ${100 - d * 100}% 0 0)`;
+  });
+  // glass mein chai bharti hai
+  const f = clamp((innerHeight - $("pour").getBoundingClientRect().top) / (innerHeight * .7));
+  $("fill").setAttribute("transform", `translate(0 ${236 - 125 * f})`);
+  $("stream").style.opacity = f > 0 && f < 1 ? 1 : 0;
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+// Kulhad dheere se scroll ke peeche aata hai (smooth)
+let cupY = 0;
+function moveCup() {
+  cupY += (Math.min(scrollY, 600) - cupY) * .07;
+  $("cup").style.transform = `translate3d(0,${cupY * .18}px,0) rotate(${cupY * .012}deg)`;
+  requestAnimationFrame(moveCup);
+}
+if (!calm) moveCup();
+// QR (#offer) se aane par seedha form wale section pe le jao
+addEventListener("load", () => { if (location.hash === "#offer") $("offer").scrollIntoView(); });
+</script>
+</body>
+</html>
